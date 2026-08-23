@@ -3,7 +3,7 @@ import { Tag } from '@/types/note';
 
 import css from './SidebarNotes.module.css';
 
-const NotesSidebar = async () => {
+const SidebarNotes = () => {
   const categories = Object.values(Tag);
 
   return (
@@ -13,7 +13,7 @@ const NotesSidebar = async () => {
           All notes
         </Link>
       </li>
-      {categories.map((tag) => (
+      {categories.map(tag => (
         <li key={tag} className={css.menuItem}>
           <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
             {tag}
@@ -24,4 +24,4 @@ const NotesSidebar = async () => {
   );
 };
 
-export default NotesSidebar;
+export default SidebarNotes;
