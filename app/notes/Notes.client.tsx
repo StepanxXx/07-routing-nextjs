@@ -11,7 +11,7 @@ import NoteForm from '@/components/NoteForm/NoteForm';
 import SearchBox from '@/components/SearchBox/SearchBox';
 import Loader from '@/components/Loader/Loader';
 
-import type { Note } from '@/types/note';
+import type { Note, Tag } from '@/types/note';
 import { useNotes } from '@/hooks/useNotes';
 
 import css from './NotesPage.module.css';
@@ -21,15 +21,17 @@ export default function NotesClient() {
   const activeMutations = useIsMutating();
   const [search, setSearch] = useState<string>('');
   const [page, setPage] = useState(1);
+  const [tag, setTag] = useState<Tag | null>(null);
 
   const [isOpenModal, setIsOpenModal] = useState(false);
 
   const handleSearch = useDebouncedCallback((value: string) => {
     setSearch(value);
     setPage(1);
+    setTag(null);
   }, 500);
 
-  const { data, isSuccess } = useNotes(search, page);
+  const { data, isSuccess } = useNotes(search, page, tag);
 
   const notes: Note[] = data ? data.notes : [];
   const totalPages = data?.totalPages ?? 0;

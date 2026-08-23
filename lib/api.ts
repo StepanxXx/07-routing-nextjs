@@ -1,5 +1,5 @@
 import axios from 'axios';
-import type { Note, NewNote } from '../types/note';
+import type { Note, NewNote, Tag } from '../types/note';
 
 const ACCESS_TOKEN = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 const BASE_URL = process.env.NEXT_PUBLIC_NOTEHUB_URL;
@@ -17,15 +17,20 @@ const api = axios.create({
   },
 });
 
+
+
+
 export const fetchNotes = async (
-  search: string,
-  page: number
+  search = '',
+  page = 1,
+  tag?: Tag | null
 ): Promise<NoteHttpResponse> => {
   const response = await api.get<NoteHttpResponse>('/notes', {
     params: {
       search,
       page,
       perPage: 12,
+      ...(tag ? { tag } : {})
     },
   });
   return response.data;
