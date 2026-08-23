@@ -1,49 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with
-[`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NoteHub
 
-## Getting Started
+NoteHub — клієнтський застосунок для перегляду та керування нотатками. Дані завантажуються з REST API, а інтерфейс дозволяє шукати, створювати й видаляти нотатки та переходити між сторінками результатів.
 
-First, run the development server:
+## Можливості
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- отримання списку нотаток із сервера;
+- пошук нотаток із затримкою запиту (debounce);
+- пагінація результатів;
+- створення нотаток у модальному вікні;
+- валідація назви, тексту й категорії нотатки;
+- видалення нотаток;
+- кешування та оновлення серверних даних;
+- індикатор завантаження й повідомлення про успішні операції та помилки;
+- React Query Devtools у режимі розробки.
+
+## Технології
+
+- React 19 і TypeScript;
+- Vite 8 та React Compiler;
+- TanStack Query;
+- Axios;
+- Formik і Yup;
+- CSS Modules;
+- React Hot Toast, React Paginate та React Loader Spinner;
+- ESLint.
+
+## Вимоги
+
+- Node.js `20.19+` або `22.12+`;
+- npm;
+- URL NoteHub API та токен доступу.
+
+## Встановлення і запуск
+
+1. Клонуйте репозиторій та перейдіть до каталогу проєкту:
+
+   ```bash
+   git clone https://github.com/StepanxXx/05-notehub.git
+   cd 05-notehub
+   ```
+
+2. Встановіть залежності:
+
+   ```bash
+   npm install
+   ```
+
+3. Створіть у корені проєкту файл `.env`:
+
+   ```env
+   VITE_NOTEHUB_URL=https://your-notehub-api.example.com
+   VITE_NOTEHUB_TOKEN=your_access_token
+   ```
+
+   `VITE_NOTEHUB_URL` має містити базову адресу API, а `VITE_NOTEHUB_TOKEN` — токен, який надсилається в заголовку `Authorization: Bearer <token>`. Не додавайте `.env` до Git.
+
+4. Запустіть сервер розробки:
+
+   ```bash
+   npm run dev
+   ```
+
+Після запуску відкрийте адресу, яку виведе Vite (типово `http://localhost:5173`).
+
+## Доступні команди
+
+| Команда                | Призначення                              |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Запуск локального сервера з HMR          |
+| `npm run build`        | Перевірка TypeScript і production-збірка |
+| `npm run lint`         | Перевірка коду ESLint                    |
+| `npm run format`       | Форматування файлів через Prettier       |
+| `npm run format:check` | Перевірка форматування без зміни файлів  |
+| `npm run preview`      | Локальний перегляд production-збірки     |
+
+## Структура проєкту
+
+```text
+src/
+├── components/   # UI-компоненти та їхні CSS Modules
+├── hooks/        # Запити й мутації TanStack Query
+├── services/     # HTTP-запити до NoteHub API
+├── types/        # Типи нотаток, тегів і параметрів запитів
+└── main.tsx      # Точка входу та провайдер React Query
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the
-result.
+Опис контракту API також збережений у файлі [`swagger.json`](./swagger.json).
 
-You can start editing the page by modifying `app/page.tsx`. The page
-auto-updates as you edit the file.
+## Перевірка перед публікацією
 
-This project uses
-[`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts)
-to automatically optimize and load [Geist](https://vercel.com/font), a new font
-family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out
-[the Next.js GitHub repository](https://github.com/vercel/next.js) - your
-feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the
-[Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
-from the creators of Next.js.
-
-Check out our
-[Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying)
-for more details.
+```bash
+npm run lint
+npm run format:check
+npm run build
+```
