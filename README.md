@@ -1,43 +1,46 @@
 # NoteHub
 
-NoteHub — клієнтський застосунок для перегляду та керування нотатками. Дані завантажуються з REST API, а інтерфейс дозволяє шукати, створювати й видаляти нотатки та переходити між сторінками результатів.
+NoteHub — застосунок на Next.js для перегляду та керування особистими нотатками.
+Він працює з REST API, підтримує пошук, пагінацію, створення, видалення та
+окремі сторінки нотаток.
 
 ## Можливості
 
-- отримання списку нотаток із сервера;
-- пошук нотаток із затримкою запиту (debounce);
-- пагінація результатів;
-- створення нотаток у модальному вікні;
-- валідація назви, тексту й категорії нотатки;
+- перегляд списку нотаток із пагінацією;
+- пошук із затримкою запиту 500 мс;
+- створення нотаток у модальному вікні з валідацією форми;
 - видалення нотаток;
-- кешування та оновлення серверних даних;
-- індикатор завантаження й повідомлення про успішні операції та помилки;
-- React Query Devtools у режимі розробки.
+- перегляд повної інформації про нотатку на динамічному маршруті;
+- серверне попереднє завантаження даних і гідратація кешу TanStack Query;
+- кешування та автоматичне оновлення даних після мутацій;
+- індикатор завантаження, повідомлення про успішні операції та помилки;
+- окремі сторінки обробки помилок для маршрутів нотаток.
 
 ## Технології
 
-- React 19 і TypeScript;
-- Vite 8 та React Compiler;
+- Next.js 16 (App Router) і React 19;
+- TypeScript;
 - TanStack Query;
 - Axios;
 - Formik і Yup;
 - CSS Modules;
-- React Hot Toast, React Paginate та React Loader Spinner;
-- ESLint.
+- React Hot Toast, React Paginate, React Loader Spinner та use-debounce;
+- React Compiler;
+- ESLint і Prettier.
 
 ## Вимоги
 
-- Node.js `20.19+` або `22.12+`;
+- Node.js `20.9+`;
 - npm;
 - URL NoteHub API та токен доступу.
 
 ## Встановлення і запуск
 
-1. Клонуйте репозиторій та перейдіть до каталогу проєкту:
+1. Клонуйте репозиторій і перейдіть до каталогу проєкту:
 
    ```bash
-   git clone https://github.com/StepanxXx/05-notehub.git
-   cd 05-notehub
+   git clone https://github.com/StepanxXx/07-routing-nextjs.git
+   cd 07-routing-nextjs
    ```
 
 2. Встановіть залежності:
@@ -49,11 +52,13 @@ NoteHub — клієнтський застосунок для перегляд�
 3. Створіть у корені проєкту файл `.env`:
 
    ```env
-   VITE_NOTEHUB_URL=https://your-notehub-api.example.com
-   VITE_NOTEHUB_TOKEN=your_access_token
+   NEXT_PUBLIC_NOTEHUB_URL=https://your-notehub-api.example.com
+   NEXT_PUBLIC_NOTEHUB_TOKEN=your_access_token
    ```
 
-   `VITE_NOTEHUB_URL` має містити базову адресу API, а `VITE_NOTEHUB_TOKEN` — токен, який надсилається в заголовку `Authorization: Bearer <token>`. Не додавайте `.env` до Git.
+   `NEXT_PUBLIC_NOTEHUB_URL` — базова адреса API, а `NEXT_PUBLIC_NOTEHUB_TOKEN`
+   — токен, який надсилається в заголовку `Authorization: Bearer <token>`. Файли
+   `.env*` виключені з Git.
 
 4. Запустіть сервер розробки:
 
@@ -61,31 +66,40 @@ NoteHub — клієнтський застосунок для перегляд�
    npm run dev
    ```
 
-Після запуску відкрийте адресу, яку виведе Vite (типово `http://localhost:5173`).
+5. Відкрийте [http://localhost:3000](http://localhost:3000).
+
+## Маршрути
+
+| Маршрут       | Опис                            |
+| ------------- | ------------------------------- |
+| `/`           | Головна сторінка                |
+| `/notes`      | Список нотаток і керування ними |
+| `/notes/[id]` | Детальна інформація про нотатку |
 
 ## Доступні команди
 
-| Команда                | Призначення                              |
-| ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Запуск локального сервера з HMR          |
-| `npm run build`        | Перевірка TypeScript і production-збірка |
-| `npm run lint`         | Перевірка коду ESLint                    |
-| `npm run format`       | Форматування файлів через Prettier       |
-| `npm run format:check` | Перевірка форматування без зміни файлів  |
-| `npm run preview`      | Локальний перегляд production-збірки     |
+| Команда                | Призначення                             |
+| ---------------------- | --------------------------------------- |
+| `npm run dev`          | Запуск локального сервера розробки      |
+| `npm run build`        | Створення production-збірки             |
+| `npm run start`        | Запуск зібраного застосунку             |
+| `npm run lint`         | Перевірка коду ESLint                   |
+| `npm run format`       | Форматування файлів через Prettier      |
+| `npm run format:check` | Перевірка форматування без зміни файлів |
 
 ## Структура проєкту
 
 ```text
-src/
-├── components/   # UI-компоненти та їхні CSS Modules
-├── hooks/        # Запити й мутації TanStack Query
-├── services/     # HTTP-запити до NoteHub API
-├── types/        # Типи нотаток, тегів і параметрів запитів
-└── main.tsx      # Точка входу та провайдер React Query
+app/          # маршрути, layout, loading/error UI та сторінки App Router
+components/   # UI-компоненти та їхні CSS Modules
+hooks/        # клієнтські запити й мутації TanStack Query
+lib/          # функції для роботи з NoteHub API
+providers/    # глобальні React-провайдери
+public/       # статичні ресурси
+types/        # TypeScript-типи нотаток
 ```
 
-Опис контракту API також збережений у файлі [`swagger.json`](./swagger.json).
+Опис контракту API збережений у файлі [`swagger.json`](./swagger.json).
 
 ## Перевірка перед публікацією
 
