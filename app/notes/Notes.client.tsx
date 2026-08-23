@@ -16,19 +16,20 @@ import { useNotes } from '@/hooks/useNotes';
 
 import css from './NotesPage.module.css';
 
-export default function NotesClient() {
+interface NotesClientProps {
+  tag?: Tag | null;
+}
+
+export default function NotesClient({ tag = null }: NotesClientProps) {
   const activeQueries = useIsFetching();
   const activeMutations = useIsMutating();
   const [search, setSearch] = useState<string>('');
   const [page, setPage] = useState(1);
-  const [tag, setTag] = useState<Tag | null>(null);
-
   const [isOpenModal, setIsOpenModal] = useState(false);
 
   const handleSearch = useDebouncedCallback((value: string) => {
     setSearch(value);
     setPage(1);
-    setTag(null);
   }, 500);
 
   const { data, isSuccess } = useNotes(search, page, tag);
@@ -39,7 +40,7 @@ export default function NotesClient() {
 
   useEffect(() => {
     if (data?.notes.length === 0) {
-      toast.error('No notes found');
+        toast.error('No notes found');
     }
   }, [data]);
 

@@ -4,7 +4,7 @@ import { Tag } from '@/types/note';
 import css from './SidebarNotes.module.css';
 
 const NotesSidebar = async () => {
-  const categories = Object.keys(Tag);
+  const categories = Object.values(Tag);
 
   return (
     <ul className={css.menuList}>
@@ -13,13 +13,10 @@ const NotesSidebar = async () => {
           All notes
         </Link>
       </li>
-      {categories.map((tag: string) => (
+      {categories.map((tag) => (
         <li key={tag} className={css.menuItem}>
-          <Link
-            href={`/notes/filter/${Tag[tag as keyof typeof Tag]}`}
-            className={css.menuLink}
-          >
-            {Tag[tag as keyof typeof Tag]}
+          <Link href={`/notes/filter/${tag}`} className={css.menuLink}>
+            {tag}
           </Link>
         </li>
       ))}

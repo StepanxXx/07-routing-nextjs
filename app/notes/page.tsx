@@ -8,11 +8,11 @@ import NotesClient from './Notes.client';
 
 export default async function Notes() {
   const queryClient = new QueryClient();
-  const queryKey = ['notes', '', 1, undefined] as const;
+  const queryKey = ['notes', '', 1, null] as const;
 
   await queryClient.prefetchQuery({
     queryKey,
-    queryFn: () => fetchNotes('', 1, undefined),
+    queryFn: () => fetchNotes('', 1, null),
   });
 
   const error = queryClient.getQueryState(queryKey)?.error;
