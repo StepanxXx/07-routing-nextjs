@@ -32,17 +32,19 @@ export default function NotesClient({ tag = null }: NotesClientProps) {
     setPage(1);
   }, 500);
 
-  const { data, isSuccess } = useNotes(search, page, tag);
+  const { data, isSuccess, isFetching } = useNotes(search, page, tag);
 
   const notes: Note[] = data ? data.notes : [];
   const totalPages = data?.totalPages ?? 0;
   const isShowLoader = activeQueries > 0 || activeMutations > 0;
 
   useEffect(() => {
-    if (data?.notes.length === 0) {
-      toast.error('No notes found');
+    if (isSuccess && !isFetching && data?.notes.length === 0) {
+      toast('No notes found', {
+        icon: 'ℹ️',
+      });
     }
-  }, [data]);
+  }, [isSuccess, isFetching, data?.notes.length]);
 
   return (
     <div className={css.app}>
@@ -60,7 +62,7 @@ export default function NotesClient({ tag = null }: NotesClientProps) {
         </button>
       </header>
       {notes && notes.length > 0 && <NoteList noteList={notes} />}
-      {notes && notes.length === 0 && <h1>No notes found</h1>}
+      {notes && notes.length === 0 && <h2>No notes found</h2>}
       {isOpenModal && (
         <Modal onClose={() => setIsOpenModal(false)}>
           <NoteForm onClose={() => setIsOpenModal(false)} />
