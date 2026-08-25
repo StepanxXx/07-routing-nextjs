@@ -17,9 +17,6 @@ const api = axios.create({
   },
 });
 
-
-
-
 export const fetchNotes = async (
   search = '',
   page = 1,
@@ -30,7 +27,7 @@ export const fetchNotes = async (
       search,
       page,
       perPage: 12,
-      ...(tag ? { tag } : {})
+      ...(tag ? { tag } : {}),
     },
   });
   return response.data;

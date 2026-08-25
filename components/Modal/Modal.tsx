@@ -49,7 +49,7 @@ export default function Modal({ onClose, children }: ModalProps) {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [onClose]);
+  }, [onClose, router]);
 
   return createPortal(
     <div

@@ -40,7 +40,7 @@ export default function NotesClient({ tag = null }: NotesClientProps) {
 
   useEffect(() => {
     if (data?.notes.length === 0) {
-        toast.error('No notes found');
+      toast.error('No notes found');
     }
   }, [data]);
 
@@ -60,6 +60,7 @@ export default function NotesClient({ tag = null }: NotesClientProps) {
         </button>
       </header>
       {notes && notes.length > 0 && <NoteList noteList={notes} />}
+      {notes && notes.length === 0 && <h1>No notes found</h1>}
       {isOpenModal && (
         <Modal onClose={() => setIsOpenModal(false)}>
           <NoteForm onClose={() => setIsOpenModal(false)} />

@@ -15,7 +15,11 @@ export default function Header() {
             </Link>
           </li>
           <li className={css.navigationItem}>
-            <Link href="/notes/filter/all" aria-label="Notes" className={css.headerLink}>
+            <Link
+              href="/notes/filter/all"
+              aria-label="Notes"
+              className={css.headerLink}
+            >
               Notes
             </Link>
           </li>
